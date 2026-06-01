@@ -1,36 +1,102 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Aqua Lab — Corporate Website
 
-## Getting Started
+Premium Arabic RTL corporate website for Aqua Lab — hygiene, sanitation, and water treatment solutions across Kuwait, Saudi Arabia, and the GCC.
 
-First, run the development server:
+## Stack
+
+- Next.js 16 (App Router)
+- TypeScript
+- Tailwind CSS v4
+- Framer Motion + Lenis
+- MDX (content hub)
+
+## Getting started
 
 ```bash
+npm install
+cp .env.example .env.local
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Environment variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Variable | Description |
+|----------|-------------|
+| `NEXT_PUBLIC_SITE_URL` | Production site URL (e.g. `https://your-site.netlify.app`) |
+| `NEXT_PUBLIC_STORE_URL` | External store (Shopify/WooCommerce) |
+| `NEXT_PUBLIC_WHATSAPP_NUMBER` | WhatsApp number (no `+`) |
+| `NEXT_PUBLIC_GOOGLE_MAPS_EMBED_URL` | Google Maps embed URL |
 
-## Learn More
+## Pages
 
-To learn more about Next.js, take a look at the following resources:
+- `/` — Homepage
+- `/about` — About
+- `/products` — Product catalog
+- `/solutions` — B2B solutions
+- `/industries` — Industries
+- `/insights` — Content hub
+- `/contact` — Contact
+- `/quote` — RFQ form
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Deploy on Netlify
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+This project is configured for [Netlify’s Next.js runtime](https://docs.netlify.com/build/frameworks/framework-setup-guides/nextjs/overview/) (OpenNext). Config lives in [`netlify.toml`](netlify.toml).
 
-## Deploy on Vercel
+### 1. Push to Git
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Commit the repo including:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `public/logo.png` and `public/about.png`
+- `content/insights/*.mdx`
+- `package-lock.json`
+
+### 2. Connect on Netlify
+
+1. [Netlify Dashboard](https://app.netlify.com/) → **Add new site** → **Import from Git**
+2. Netlify should detect **Next.js** automatically.
+3. Confirm build settings (or leave defaults — `netlify.toml` overrides):
+   - **Build command:** `npm run build`
+   - **Publish directory:** leave empty (the Next.js plugin sets this)
+   - **Do not** enable “Next.js runtime” in the UI **if** you already use `[[plugins]]` in `netlify.toml` (avoids duplicate-plugin errors).
+
+### 3. Environment variables
+
+In **Site configuration → Environment variables**, add:
+
+| Key | Example |
+|-----|---------|
+| `NEXT_PUBLIC_SITE_URL` | `https://your-site.netlify.app` |
+| `NEXT_PUBLIC_STORE_URL` | `https://store.aqualab.com` |
+| `NEXT_PUBLIC_WHATSAPP_NUMBER` | `96522223333` |
+| `NEXT_PUBLIC_GOOGLE_MAPS_EMBED_URL` | (your Maps embed URL) |
+
+Redeploy after changing env vars.
+
+### 4. Local Netlify CLI (optional)
+
+```bash
+npm install -g netlify-cli
+netlify login
+netlify init
+netlify dev
+netlify deploy --build
+```
+
+### Troubleshooting
+
+| Issue | Fix |
+|-------|-----|
+| `Plugin "@netlify/plugin-nextjs" must not be specified twice` | Remove duplicate plugin from Netlify UI **or** `netlify.toml` — keep only one. |
+| TypeScript / Tailwind not found during build | `NPM_CONFIG_PRODUCTION=false` is set in `netlify.toml` to install devDependencies. |
+| Build runs out of memory | `NODE_OPTIONS=--max-old-space-size=4096` is set in `netlify.toml`. |
+| Wrong publish directory | Do **not** set publish to `.next` manually; use the Next.js plugin. |
+| Images 404 | Ensure `public/logo.png`, `public/about.png` are committed. |
+
+## Build locally
+
+```bash
+npm run build
+npm run start
+```

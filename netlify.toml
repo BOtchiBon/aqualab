@@ -1,0 +1,42 @@
+# Aqua Lab — Netlify (Next.js App Router via OpenNext)
+# Docs: https://docs.netlify.com/build/frameworks/framework-setup-guides/nextjs/overview/
+#
+# Do NOT set "publish" — @netlify/plugin-nextjs sets the correct output.
+# Do NOT add @netlify/plugin-nextjs to package.json AND the Netlify UI runtime
+# (causes "plugin must not be specified twice").
+
+[build]
+  command = "npm run build"
+
+[build.environment]
+  NODE_VERSION = "20"
+  # Install devDependencies (TypeScript, Tailwind, ESLint) required for `next build`
+  NPM_CONFIG_PRODUCTION = "false"
+  # Prevent OOM on large Next.js builds
+  NODE_OPTIONS = "--max-old-space-size=4096"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
+
+# Security headers (static assets + pages served through adapter)
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/logo.png"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/about.png"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
